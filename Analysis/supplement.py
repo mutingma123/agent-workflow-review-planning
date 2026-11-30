@@ -35,7 +35,7 @@ def main():
         ("Online Resource 1", "Topology-Aware Model Assignment and Human Oversight for Limiting Error Cascades in AI-Agent Workflows"),
         ("Journal", "Autonomous Agents and Multi-Agent Systems"),
         ("Authors", "Muting Ma and Jiaqi Gong"),
-        ("Correspondence", "Muting Ma, The University of Alabama, Tuscaloosa, AL, USA. mma10@ua.edu"),
+        ("Correspondence", "Jiaqi Gong (jiaqi.gong@ua.edu) and Muting Ma (mma10@ua.edu), The University of Alabama, Tuscaloosa, AL, USA"),
         ("X1 to X6", "Plan means by experimental setting. n is the replication count."),
         ("X7", "EF and Benders from one start, two threads, seed 0 and a fresh solver session, one row per solve."),
         ("Baselines", "Means of the graph-aware, diversity-aware, sequential and crossed plans on the X1 workflows."),
