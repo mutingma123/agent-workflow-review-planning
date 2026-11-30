@@ -83,6 +83,14 @@ def fmt_p(p):
     return f"{p:.3f}"
 
 
+def pm(m, lo, hi, d=2):
+    """Mean and the half-width of its symmetric 95 percent interval."""
+    h = (hi - lo) / 2
+    if abs(m - (lo + hi) / 2) > 1e-9 * max(1.0, abs(m)):
+        raise ValueError(f"interval not symmetric: {m}, {lo}, {hi}")
+    return f"${m:+.{d}f}\\pm{h:.{d}f}$"
+
+
 def fmt_ci(m, lo, hi, d=2):
     return f"${100 * m:+.{d}f}$ [${100 * lo:+.{d}f}$, ${100 * hi:+.{d}f}$]"
 
@@ -196,10 +204,10 @@ def x1(df):
     (TAB / "x1_cells.tex").write_text("\n".join(lines) + "\n")
     lines = []
     for e in rows:
-        ind = (f"${e['ra_ind'][0]:+.2f}$ [${e['ra_ind'][1]:+.2f}$, ${e['ra_ind'][2]:+.2f}$] & {fmt_p(e['tost_p'])}"
+        ind = (f"{pm(*e['ra_ind'])} & {fmt_p(e['tost_p'])}"
                if "ra_ind" in e else "n/a & n/a")
-        lines.append(f"{cellname(e['cell'])} & ${e['ra_ev'][0]:+.2f}$ [${e['ra_ev'][1]:+.2f}$, ${e['ra_ev'][2]:+.2f}$] & "
-                     f"{fmt_p(e['ra_ev_holm'])} & ${e['ra_rn'][0]:+.2f}$ [${e['ra_rn'][1]:+.2f}$, ${e['ra_rn'][2]:+.2f}$] & "
+        lines.append(f"{cellname(e['cell'])} & {pm(*e['ra_ev'])} & "
+                     f"{fmt_p(e['ra_ev_holm'])} & {pm(*e['ra_rn'])} & "
                      f"{fmt_p(e['ra_rn_holm'])} & {ind}\\\\")
     (TAB / "x1_ablation.tex").write_text("\n".join(lines) + "\n")
     lines = []
@@ -317,7 +325,7 @@ def extensions(df):
                 label = {"X2": lambda x: (x.split("_")[0][5:], "Gaussian" if x.endswith("gaussian") else "$t$"),
                          "X3": lambda x: (x.split("_")[0][4:], "tied to $G_0$" if x.endswith("G0") else "independent")}[block](c)
                 lines.append(f"{block} & {label[0]} & {label[1]} & {e['ROUTE']['p_systemic']:.2f} & {ra_col:.2f} & "
-                             f"{e['RA-PAIR']['p_systemic']:.2f} & ${mean:+.{digits}f}$ [${low:+.{digits}f}$, ${high:+.{digits}f}$] & "
+                             f"{e['RA-PAIR']['p_systemic']:.2f} & {pm(mean, low, high, digits)} & "
                              f"{fmt_p(dd['holm'])}\\\\")
         out[block] = bo
     (TAB / "extensions.tex").write_text("\n".join(lines) + "\n")
